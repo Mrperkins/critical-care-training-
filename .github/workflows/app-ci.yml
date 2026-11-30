@@ -71,9 +71,10 @@ jobs:
           QA_BROWSER: ${{ matrix.browser }}
           QA_HEADED: 1
         run: |
-          python3 -m http.server 8765 --directory dist > /tmp/bedside-preview.log 2>&1 &
-          mkdir -p dist/imaging
-          ln -s ../../../imaging/real dist/imaging/real
+          # Exercise the published, code-split site rather than the large offline HTML.
+          python3 -m http.server 8765 --directory dist/pub > /tmp/bedside-preview.log 2>&1 &
+          mkdir -p dist/pub/imaging
+          ln -s ../../../../imaging/real dist/pub/imaging/real
           xvfb-run --auto-servernum node scripts/vent-browser-qa.cjs
           xvfb-run --auto-servernum node scripts/imaging-browser-qa.cjs
       - uses: actions/upload-artifact@v4
