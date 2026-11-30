@@ -943,3 +943,129 @@ html:has(.app-b),body:has(.app-b){overflow:hidden}
   .cmp-sheet .cmp-bar{top:8px;right:8px}
   .cmp-l{display:none}
 }
+
+/* ================= Phase 1: one app — Today, system hubs, Practice, Reference, phone tab bar ================= */
+.lib-btn.accent{background:var(--lib-yellow);border-color:var(--lib-yellow);color:#0b0d12;font-weight:700}
+.td-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;padding:20px 32px 0;max-width:1384px;margin:0 auto}
+.td-top .td-continue{border:1px solid var(--lib-line);border-radius:14px;overflow:hidden;min-height:340px;padding:32px}
+.td-continue .lib-bar{position:static;display:block;max-width:280px;height:4px;border-radius:2px;background:#262b36;overflow:hidden}
+.td-continue .lib-bar span{display:block;height:100%;background:var(--lib-yellow)}
+.td-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.td-card{background:var(--lib-card);border:1px solid var(--lib-line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.td-card h2{font:600 22px/1.2 var(--lib-font);margin:0;letter-spacing:-.01em}
+.td-card .lib-kicker{margin:0}
+.td-card .lib-actions{margin-top:auto;padding-top:6px;align-items:center}
+.td-card .lib-btn{min-height:42px;padding:0 16px;font-size:14px}
+.td-sub{margin:0;color:var(--lib-mute);font-size:14.5px;line-height:1.45}
+.td-streak{color:var(--lib-yellow);font:600 14px var(--lib-font)}
+.td-num{margin:0;display:flex;align-items:baseline;gap:10px}.td-num b{font:700 40px/1 var(--lib-font);font-variant-numeric:tabular-nums}.td-num span{color:var(--lib-mute)}
+.td-row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;padding:0 32px;max-width:1384px;margin:28px auto 0}
+.td-ready{display:flex;gap:16px;align-items:center}
+.td-ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;flex:none}
+.td-ring i{width:64px;height:64px;border-radius:50%;background:var(--lib-card);display:grid;place-items:center;font:700 19px var(--lib-font);font-style:normal;font-variant-numeric:tabular-nums}
+.td-weak{margin:6px 0 0;font-size:14px}
+.td-systems{max-width:1384px;margin-left:auto;margin-right:auto}
+.sys-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 32px}
+.sys-grid.big{padding:0;margin:8px 0 12px}
+.sys-tile{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--lib-line);background:var(--tone,#101318);color:#fff;text-align:left;padding:0;min-width:0}
+.sys-tile .lib-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .25s}
+.sys-tile:hover .lib-hero-img{transform:scale(1.04)}
+.sys-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,7,10,.9) 0,rgba(5,7,10,.15) 55%,rgba(5,7,10,0));pointer-events:none}
+.sys-tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc);z-index:2}
+.sys-tile-copy{position:absolute;left:16px;right:12px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:2px}
+.sys-tile-copy b{font:700 clamp(15px,1.5vw,20px)/1.15 var(--lib-font)}
+.sys-tile-copy small{color:#c9cfd8;font-size:12.5px}
+.sys-tile .lib-bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:rgba(255,255,255,.12)}.sys-tile .lib-bar span{display:block;height:100%;background:var(--lib-yellow)}
+.sys-hero{min-height:260px}
+.sys-h2{margin-top:28px}
+.sys-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sys-chips button{border:1px solid var(--lib-line2);background:none;color:var(--lib-ink);border-radius:999px;padding:8px 14px;font:500 14px var(--lib-font);min-height:40px}
+.sys-chips button:hover{border-color:var(--lib-ink)}.sys-chips .more{color:var(--lib-yellow);border-style:dashed}
+.sys-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sys-acts .lib-btn{min-height:42px;padding:0 14px;font-size:14px}
+.sys-cases{display:flex;flex-direction:column;gap:8px;margin:4px 0}
+.lib-case.rich{position:relative;padding-left:20px;min-height:84px;overflow:hidden}
+.lib-case.rich::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}
+.lib-case.rich small{font:500 12.5px var(--lib-font);color:var(--lib-mute)}
+.lib-case.rich small.ok{color:#5fd08d}.lib-case.rich small.retry{color:#ffb86b}
+.pr-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:4px 0 12px}
+.lib-banners.ref{padding:0;margin-top:8px}
+.tabbar{display:none}
+@media (max-width:1024px){
+  .app-b .lib-nav{display:none!important}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:120;background:#0b0d12;border-top:1px solid var(--lib-line2);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--lib-mute);font:600 11px var(--lib-font);min-height:56px;justify-content:center}
+  .tabbar button.on{color:var(--lib-yellow)}
+  .app-b:not(.playing){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  .td-top{grid-template-columns:1fr;padding:16px 16px 0}
+  .td-top .td-continue{min-height:260px;padding:22px}
+  .td-row2{padding:0 16px;margin-top:20px}
+  .sys-grid{padding:0 16px;gap:10px}
+}
+@media (max-width:760px){
+  .sys-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .td-card{padding:16px}.td-card h2{font-size:19px}
+  .td-side{gap:12px}
+}
+/* one look: the library's type on every workspace, FP-C, progress and lesson page */
+.app-b{--fserif:var(--fb)}
+.app-b :is(.course-title,.track-name,.recap h3,.learn-intro h2,.hero-title,.systems h3,.fpc-head h2,.fpc-blueprint h3,.fpc-article-head h2,.fpc-section h3,.fpc-quiz h3,.fpc-live h3,.fpc-sources h3,.fpc-pp h3,.bp-num,.domain-title,.side-pane h2,.side-pane h3,.card-h h3){font-family:var(--lib-font)}
+@media (max-width:1024px){
+  /* phone/tablet header: brand on library pages; system title + tools in one row inside a workspace */
+  .app-b .topbar-v2{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:6px 10px}
+  .app-b:not(.in-domain) .brand-home{display:flex}
+  .app-b.in-domain .brand-home{display:none}
+  .app-b.in-domain .topbar-context{display:contents}
+  .app-b.in-domain .domain-title{order:1;flex:1 1 auto;min-width:0}
+  .app-b.in-domain .topbar-end{order:2}
+  .app-b.in-domain .experience-nav{order:3;flex:1 1 100%}
+  .app-b.in-domain .topbar-tools{display:none}
+}
+
+/* ---------- Phase 3: missions ---------- */
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ms-card{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--lib-card);border:1px solid var(--lib-line);border-radius:14px;padding:16px 18px;color:inherit;cursor:pointer;min-width:0}
+.ms-card:hover,.ms-card:focus-visible{border-color:rgba(255,255,255,.4)}
+.ms-card b{font:600 17px/1.2 var(--lib-font)}
+.ms-card span{font-size:13px;line-height:1.45;color:var(--lib-dim,#a9b3c2)}
+.ms-card ol{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;counter-reset:leg}
+.ms-card li{font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--lib-line);counter-increment:leg}
+.ms-card li::before{content:counter(leg) " · ";opacity:.6}
+.ms-card small{margin-top:auto;font-size:12px;opacity:.75}
+.ms-card small.ok{color:#7fe0a8;opacity:1}
+.ms-sec{margin:18px 0 22px}.ms-sec h2 small{font:400 13px var(--lib-font);color:var(--lib-mute);margin-left:8px}
+.hud-lead{margin:0 0 8px;padding:8px 10px;border-left:3px solid #f0b34a;background:rgba(240,179,74,.1);border-radius:6px;font:500 13.5px/1.4 var(--lib-font);color:#ffe2b0}
+@media (max-width:760px){
+  /* phone: the key numbers sit just above the question, clear of the module's own view tabs */
+  .hud:has(>.hud-chips)>.hud-chips,.hud:has(>.hud-goals)>.hud-goals{margin-top:auto;background:rgba(8,11,16,.72);border-radius:10px;padding:4px}
+  .hud:has(>.hud-chips)>.hud-bottom,.hud:has(>.hud-goals)>.hud-bottom{margin-top:0}
+}
+
+/* ---------- Phase 6: clinical review ---------- */
+.rv-top{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.rv-bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.1)}.rv-bar i{display:block;height:100%;border-radius:99px;background:#6fd6a0}
+.rv-note{font-size:13.5px;color:var(--lib-mute);max-width:80ch;margin:0 0 18px}
+.rv-group{border:1px solid var(--lib-line);border-radius:12px;margin-bottom:10px;background:var(--lib-card)}
+.rv-head{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;background:none;border:0;color:inherit;font:600 16px var(--lib-font);cursor:pointer}.rv-head span{color:var(--lib-mute);font-weight:500}
+.rv-about{margin:0 16px 10px;font-size:14px;color:var(--lib-dim)}
+.rv-list{list-style:none;margin:0;padding:0 16px 12px;display:grid;gap:10px}
+.rv-list li{padding:12px 14px;border-radius:10px;border:1px solid var(--lib-line);border-left:3px solid var(--lib-line)}.rv-list li.ok{border-left-color:#6fd6a0}.rv-list li.change{border-left-color:#f07d6a}
+.rv-list b{font:600 14px var(--lib-font)}.rv-list p{margin:4px 0 0;font-size:14.5px;line-height:1.5}.rv-detail{color:var(--lib-mute);font-size:13.5px!important}
+.rv-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rv-acts button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--lib-line);background:none;color:inherit;font:500 13.5px var(--lib-font);cursor:pointer}
+.rv-acts button[aria-pressed="true"]{background:#f2f4f8;color:#0b0e13;border-color:#f2f4f8}.rv-acts input{flex:1;min-width:160px;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--lib-line);background:rgba(0,0,0,.25);color:inherit;font:400 14px var(--lib-font)}
+
+/* ---------- progress backup ---------- */
+.bk{margin-top:22px;max-width:760px}.bk h2{margin:2px 0 6px;font:600 19px/1.2 var(--lib-font)}.bk p{margin:0;font-size:14.5px;line-height:1.5;color:var(--lib-dim)}
+.bk-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.bk-file{position:relative;overflow:hidden;cursor:pointer}.bk-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.bk-file:focus-within{outline:2px solid #fff;outline-offset:2px}.bk-msg{margin-top:10px!important;color:#8fe3b8!important}
+
+/* one type family everywhere: the serif that marked the older screens (case conferences, FP-C, progress) is retired */
+.app-b{--fs:"Space Grotesk",var(--fb)}
+
+/* ---------- labels and scene tools during a case ---------- */
+/* a report, question or debrief is up: the scene is background, so its labels and its own tools step aside */
+[data-hud=busy] .lchip{visibility:hidden!important}
+[data-hud] .mon-tools,[data-hud] .scene-tools2,[data-hud] .legend{display:none!important}
+/* hands-on goals sit with the key numbers at the top left, not across the middle of the scene */
+.hud .hud-goals{left:14px;transform:none;top:58px;justify-content:flex-start;width:auto;max-width:calc(100% - 220px)}
+.hud-goals .hud-chip b:empty{display:none}
+@media (max-width:760px){.hud .hud-goals{max-width:none}.hud-goals .hud-chip{display:flex;align-items:center;gap:8px}.hud-goals .hud-chip small{white-space:nowrap}}
