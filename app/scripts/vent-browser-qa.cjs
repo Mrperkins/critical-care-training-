@@ -56,6 +56,15 @@ mkdirSync(out, { recursive: true });
         await page.getByRole('button',{name:'Operate ventilator controls',exact:true}).click();
         await page.locator('.equipment-console').scrollIntoViewIfNeeded();
         const before=await page.evaluate(()=>window.__vent.m.s.vt);
+        // Exercise the new rotary control without relaxing the original confirmation assertions.
+        const dial=page.getByRole('slider',{name:'Tidal volume rotary encoder',exact:true});
+        await dial.waitFor();
+        const dialBefore=Number(await dial.getAttribute('aria-valuenow'));
+        await dial.press('ArrowUp');
+        assert.ok(Math.abs(Number(await dial.getAttribute('aria-valuenow'))-dialBefore-.01)<1e-6);
+        assert.equal(await page.evaluate(()=>window.__vent.m.s.vt),before,'rotary edits must remain pending');
+        await page.getByRole('button',{name:'Cancel edits',exact:true}).click();
+        assert.equal(Number(await dial.getAttribute('aria-valuenow')),dialBefore);
         await page.getByRole('button',{name:'Increase Tidal volume',exact:true}).click();
         assert.equal(await page.evaluate(()=>window.__vent.m.s.vt),before);
         await page.getByRole('button',{name:'Confirm settings',exact:true}).click();
