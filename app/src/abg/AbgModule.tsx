@@ -12,8 +12,8 @@ import { useUI } from '../app/store';
 import { AbgPresets, AbgStory, SampleCards, AbgControls, AbgTime, AbgInterpret, AcidBaseMap, StationCard } from './AbgPanel';
 import { AbgLearn } from './AbgLearn';
 import { AbgChallenge } from './AbgChallenge';
-import { AbgSim } from './AbgSim';
 import { AbgGuidedCourse } from './AbgGuidedCourse';
+import { AbgSim } from './AbgSim';
 import { SceneWrap } from '../scene/labels';
 
 export function AbgModule() {
@@ -43,7 +43,7 @@ export function AbgModule() {
           <Fold group="abg" id="station" title="What's happening here" summary="the station on screen"><StationCard /></Fold>
           <Fold group="abg" id="story" title="Teaching points"><AbgStory /></Fold>
           <Fold group="abg" id="time" title="Time & compensation"><AbgTime /></Fold>
-          <Fold group="abg" id="apnoea" title="Apnoea: how fast SpO₂ falls"><ApnoeaCard /></Fold>
+          <Fold group="abg" id="apnoea" title="Apnea: how fast SpO₂ falls"><ApnoeaCard /></Fold>
         </>}
         {mode === 'learn' && <AbgLearn />}
         {mode === 'challenge' && <><AbgGuidedCourse /><AbgChallenge /></>}
