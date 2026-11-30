@@ -71,7 +71,8 @@ jobs:
           QA_BROWSER: ${{ matrix.browser }}
           QA_HEADED: 1
         run: |
-          # Exercise the published, code-split site rather than the large offline HTML.
+          # test the build that is actually published (dist/pub, split into small files), not the 36 MB single-file offline copy:
+          # WebKit could not even finish loading that one file inside the time limit
           python3 -m http.server 8765 --directory dist/pub > /tmp/bedside-preview.log 2>&1 &
           mkdir -p dist/pub/imaging
           ln -s ../../../../imaging/real dist/pub/imaging/real
