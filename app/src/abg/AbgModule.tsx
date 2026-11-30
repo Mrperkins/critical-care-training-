@@ -12,6 +12,7 @@ import { useUI } from '../app/store';
 import { AbgPresets, AbgStory, SampleCards, AbgControls, AbgTime, AbgInterpret, AcidBaseMap, StationCard } from './AbgPanel';
 import { AbgLearn } from './AbgLearn';
 import { AbgChallenge } from './AbgChallenge';
+import { AbgGuidedCourse } from './AbgGuidedCourse';
 import { AbgSim } from './AbgSim';
 import { SceneWrap } from '../scene/labels';
 
@@ -45,7 +46,7 @@ export function AbgModule() {
           <Fold group="abg" id="apnoea" title="Apnea: how fast SpO₂ falls"><ApnoeaCard /></Fold>
         </>}
         {mode === 'learn' && <AbgLearn />}
-        {mode === 'challenge' && <AbgChallenge />}
+        {mode === 'challenge' && <><AbgGuidedCourse /><AbgChallenge /></>}
         {mode === 'sim' && <AbgSim />}
         {assets && <details className="credit"><summary>Sources & model notes</summary>Lungs &amp; kidneys: {assets.resp.mapping.attribution.creators}, {assets.resp.mapping.attribution.data} — CC BY 4.0. Microanatomy: {assets.micro.mapping.attribution.data}; capillaries and RBCs to scale (1 alveolus ≈ 0.2 mm), blood flow slowed ~10×.</details>}
       </aside>
