@@ -17,16 +17,29 @@ let browser;
 const anatomy=(page,name)=>page.getByRole('group',{name,exact:true}).locator('canvas');
 async function assertRendered(page,canvas,label){
   await expect(canvas).toBeVisible({timeout:35000});
-  // The renderer does not preserve its drawing buffer; inspect actual composited pixels.
+  // Match the existing heart-study QA: capture the composited viewport, then crop
+  // to the actual canvas. Element screenshots wait for stable layout/animation
+  // frames and can deadlock under software WebGL even when the page renders.
+  // Do not count red pixels from ECG traces, controls or other panes.
+  let samples=0;
   await expect.poll(async()=>{
     const box=await canvas.boundingBox();
-    if(!box||box.width<20||box.height<20)return 0;
-    const screenshot=await canvas.screenshot({timeout:20000});
-    const {data,info}=await sharp(screenshot).removeAlpha().raw().toBuffer({resolveWithObject:true});
+    const viewport=page.viewportSize();
+    if(!box||!viewport||box.width<20||box.height<20)return 0;
+    const left=Math.max(0,Math.ceil(box.x)),top=Math.max(0,Math.ceil(box.y));
+    const right=Math.min(viewport.width,Math.floor(box.x+box.width));
+    const bottom=Math.min(viewport.height,Math.floor(box.y+box.height));
+    if(right-left<20||bottom-top<20)return 0;
+    const screenshot=await page.screenshot({fullPage:false,animations:'allow',scale:'css',timeout:45000});
+    const after=await canvas.boundingBox();
+    if(!after||['x','y','width','height'].some(k=>Math.abs(after[k]-box[k])>2))return 0;
+    const {data,info}=await sharp(screenshot).extract({left,top,width:right-left,height:bottom-top}).removeAlpha().raw().toBuffer({resolveWithObject:true});
     let red=0;
     for(let i=0;i<data.length;i+=info.channels*4){if(data[i]>90&&data[i]>data[i+1]*1.28&&data[i]>data[i+2]*1.2)red++;}
+    samples=red;
     return red;
-  },{timeout:60000,message:label+' must render visible heart-coloured pixels'}).toBeGreaterThan(300);
+  },{timeout:90000,intervals:[1000,2000,3000,5000],message:label+' must render visible heart-coloured pixels within its own canvas'}).toBeGreaterThan(300);
+  console.log(label,'rendered heart-coloured pixel samples:',samples);
 }
 try{
   await sleep(1000);
