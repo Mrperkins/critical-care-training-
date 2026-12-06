@@ -10,6 +10,7 @@ export const LESSON_MINUTES: Record<string, number> = {
   "abg-resp-vs-metabolic": 4,
   "anaemia": 2,
   "auto": 2,
+  "beyond-the-bag": 10,
   "eom": 4,
   "heart-vsd": 4,
   "hyperk": 3,
