@@ -144,7 +144,8 @@ export const minutesOf = (m: LibraryModule) => m.steps.reduce((a, s) => a + s.mi
 export const KIND_LABEL: Record<StepKind, string> = { lesson: 'Lesson', procedure: 'Procedure', case: 'Case', simulator: 'Simulator' };
 
 /** Stable key for a step inside a module (a ref can appear in more than one module). */
-export const stepKey = (moduleId: string, index: number) => `${moduleId}#${index}`;
+/* BVM was inserted before the existing foundations steps; preserve their persisted keys. */
+export const stepKey = (moduleId: string, index: number) => moduleId === 'vent-foundations' ? `${moduleId}#${index === 0 ? 'bvm' : index - 1}` : `${moduleId}#${index}`;
 
 /** A step is done when the engine recorded it (lesson finished, case passed) or the learner moved past it in the player. */
 export function stepDone(moduleId: string, index: number, completed: Record<string, string>, attempts: Record<string, { ok: boolean }[]>, passed: Record<string, string>): boolean {
