@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BAG_DEFAULT, bagBreaths } from '../src/vent/bagModel';
 import { BAG_CHAPTERS, BAG_LESSON } from '../src/lessons/bag';
 import { VENT_LESSONS } from '../src/lessons/vent';
-import { MODULE_BY_ID } from '../src/library/modules';
+import { MODULE_BY_ID, stepKey, stepDone } from '../src/library/modules';
 import { CATALOG_BY_ID } from '../src/curriculum/catalog';
 
 describe('Beyond the Bag teaching mechanics', () => {
@@ -45,6 +45,8 @@ describe('Beyond the Bag teaching mechanics', () => {
   it('is discoverable and first in the foundations playlist', () => {
     expect(BAG_CHAPTERS).toHaveLength(20); expect(new Set(BAG_CHAPTERS.map(c=>c.id)).size).toBe(20);
     expect(VENT_LESSONS[0]).toBe(BAG_LESSON); expect(CATALOG_BY_ID[BAG_LESSON.id].module).toBe('vent');
+    expect(stepKey('vent-foundations',1)).toBe('vent-foundations#0');
+    expect(stepDone('vent-foundations',0,{}, {}, {'vent-foundations#0':'2026-12-05'})).toBe(false);
     expect(MODULE_BY_ID['vent-foundations'].steps[0]).toMatchObject({kind:'lesson',ref:BAG_LESSON.id});
   });
 });
