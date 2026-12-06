@@ -42,9 +42,9 @@ const SIM = (module: Module, title: string, mode: 'explore' | 'sim' = 'explore',
 
 export const MODULES: LibraryModule[] = [
   // ------------------------------------------------------------------ respiratory & ventilation
-  { id: 'vent-foundations', shelf: 'resp', title: 'Ventilator foundations', art: 'Vent Foundations', blurb: 'One equation runs every breath. Learn it, then see volume and pressure control side by side.',
-    outcomes: ['Apply the equation of motion to peak, plateau and PEEP', 'Compare what volume and pressure control guarantee'],
-    steps: [L('eom', 8), L('vcpc', 8), SIM('vent', 'Ventilator simulator: change one setting at a time', 'explore', 'normal'), C('vent-alarm-ett')] },
+  { id: 'vent-foundations', shelf: 'resp', title: 'Ventilator foundations', art: 'Vent Foundations', blurb: 'Beyond the Bag: begin with a virtual BVM, then translate every squeeze into ventilator mechanics.',
+    outcomes: ['Translate a BVM squeeze into pressure, flow and volume', 'Apply the equation of motion to peak, plateau and PEEP', 'Compare volume and pressure control and recognize air trapping'],
+    steps: [L('beyond-the-bag', 15), L('eom', 8), L('vcpc', 8), SIM('vent', 'Ventilator simulator: change one setting at a time', 'explore', 'normal'), C('vent-alarm-ett')] },
   { id: 'vent-pressure', shelf: 'resp', title: 'The pressure problem', art: 'The Pressure Problem', isNew: true, blurb: 'High peaks, high plateaus and auto-PEEP. Read the gap between peak and plateau, then use it on a real alarm.',
     outcomes: ['Tell resistance from compliance using peak and plateau', 'Find auto-PEEP with an expiratory hold', 'Work a high-pressure alarm step by step'],
     steps: [L('rc', 6), L('vent-ards-vs-obstruction', 10), C('vent-alarm-ett'), L('auto', 7), C('vent-goal-asthma', 8)] },
@@ -144,7 +144,8 @@ export const minutesOf = (m: LibraryModule) => m.steps.reduce((a, s) => a + s.mi
 export const KIND_LABEL: Record<StepKind, string> = { lesson: 'Lesson', procedure: 'Procedure', case: 'Case', simulator: 'Simulator' };
 
 /** Stable key for a step inside a module (a ref can appear in more than one module). */
-export const stepKey = (moduleId: string, index: number) => `${moduleId}#${index}`;
+/* BVM was inserted before the existing foundations steps; preserve their persisted keys. */
+export const stepKey = (moduleId: string, index: number) => moduleId === 'vent-foundations' ? `${moduleId}#${index === 0 ? 'bvm' : index - 1}` : `${moduleId}#${index}`;
 
 /** A step is done when the engine recorded it (lesson finished, case passed) or the learner moved past it in the player. */
 export function stepDone(moduleId: string, index: number, completed: Record<string, string>, attempts: Record<string, { ok: boolean }[]>, passed: Record<string, string>): boolean {

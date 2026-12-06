@@ -14,6 +14,10 @@ import { LusScene } from './LusScene';
 import { AlveolusScene, AlveolusHud, focusVentTarget } from './AlveolusScene';
 import { Scalars, Loops } from './Waveforms';
 import { VentSettingsFold, GasFold, VentNumbersCard, ExplainCard, ScenarioPicker, ScenarioStory, Interventions, loadVentScenario } from './VentPanel';
+import { BagLab } from './BagLab';
+import { BAG_LESSON_ID } from '../lessons/bag';
+import { useDirector } from '../director/director';
+import { currentStep } from '../director/timeline';
 import { VentLearn } from './VentLearn';
 import { VentChallenge } from './VentChallenge';
 import { VentWorkbench } from './VentWorkbench';
@@ -45,6 +49,7 @@ function TraceToggle() {
 
 export default function VentModule() {
   const mode = useUI((s) => s.mode);
+  const bagChapter = useDirector(s => s.tl?.id === BAG_LESSON_ID ? currentStep(s.tl, s.t)?.id ?? 'bag-01' : null);
   const [asset, setAsset] = useState<RespAsset | null>(null); const [err, setErr] = useState<string | null>(null);
   // semantic hook for lessons, the Lesson Director and automated checks (same calls the buttons make)
   useEffect(() => { (window as unknown as { __CCVent: unknown }).__CCVent = { session, focus: focusVentTarget, load: loadVentScenario, set: (p: Record<string, number>) => session.set(p) }; }, []);
@@ -56,13 +61,15 @@ export default function VentModule() {
   if(mode==='sim') return <VentWorkbench />;
   return (
     <main className="stage">
-      <section className="scene-pane">
+      <section className={`scene-pane${mode === 'learn' && bagChapter ? ' bag-lab-host' : ''}`}>
+        {mode === 'learn' && bagChapter ? <BagLab key={bagChapter} chapterId={bagChapter} /> : <>
         <SceneWrap className={alv ? 'alv-wrap' : ''} compare={{ twin: !lus && !xray && !alv && asset ? <LungScene asset={asset} /> : undefined, state: { 'vent.engine': normalLungs, 'vent.scenario': 'normal' }, finding: VENT_SCENARIO[scId]?.name ?? 'Current lungs', normalLabel: 'Healthy lungs, same ventilator settings', healthy: scId === 'normal', prefer: scId, media: COMPARE_MEDIA.vent }}>
           {lus ? <LusScene /> : xray ? <CxrScene /> : alv ? <AlveolusScene /> : asset ? <LungScene asset={asset} /> : <div className="loading">{err ? `Could not load the lung model: ${err}` : 'Loading lungs…'}</div>}
           <SceneOverlay />
           <LessonChips />
         </SceneWrap>
         <div className="wave-wrap"><Scalars height={phone ? 210 : undefined} /><TraceToggle /></div>
+        </>}
       </section>
       <aside id="controls" tabIndex={-1} className="side-pane contextual-pane" aria-label="Learning context and controls"><h2 className="sr-only">Learning context and controls</h2>
         {mode === 'explore' && <>

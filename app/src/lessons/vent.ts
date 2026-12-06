@@ -3,6 +3,7 @@
  * scenario, settings, holds, interventions — and the running model does the rest, so what
  * the narrator describes is what the waveforms and lungs actually do at that moment.
  */
+import { BAG_LESSON } from './bag';
 import type { VentSettings } from '../physiology/mechanics';
 import type { DyssId } from '../scenarios/dyssynchrony';
 import type { VentView } from '../app/store';
@@ -16,6 +17,7 @@ export interface LessonStep { id: string; title: string; say: string; setup?: St
 export interface Lesson { id: string; title: string; level: string; blurb: string; steps: LessonStep[] }
 
 export const VENT_LESSONS: Lesson[] = [
+  BAG_LESSON,
   {
     id: 'eom', title: 'One equation runs the ventilator', level: 'Novice', blurb: 'PIP, plateau, PEEP, resistance, compliance and the time constant — from one line of physics.',
     steps: [
